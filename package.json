@@ -9,7 +9,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "npm run build && wrangler dev",
+    "deploy": "wrangler deploy",
     "check": "astro check",
     "lint": "eslint .",
     "format": "prettier \"**/*.{cjs,html,js,json,md,ts}\" --write"
@@ -37,6 +38,7 @@
     "globals": "^17.9.0",
     "prettier": "^3.9.6",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.67.0"
+    "typescript-eslint": "^8.67.0",
+    "wrangler": "^4.173.1"
   }
 }

@@ -1,29 +1,27 @@
 on:
-  push: 
+  push:
     branches: [ "master" ]
   workflow_dispatch:
+concurrency:
+  group: deploy
+  cancel-in-progress: false
 jobs:
   deploy:
     runs-on: ubuntu-latest
     permissions:
-      contents: 'read'
-      id-token: 'write'
+      contents: read
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
+          cache: npm
       - run: npm ci
+      - run: npm run check
       - run: npm run build
-      - name: Google Cloud Auth
-        uses: google-github-actions/auth@v3
+      - name: Deploy to Cloudflare
+        uses: cloudflare/wrangler-action@v4
         with:
-          workload_identity_provider: projects/696313710540/locations/global/workloadIdentityPools/github-actions/providers/github-provider
-          service_account: github-actions@decent-space-136523.iam.gserviceaccount.com
-      - name: "Deploy"
-        uses: google-github-actions/deploy-appengine@v3
-        with:
-          project_id: decent-space-136523
-          version: "${{ github.sha }}"
-          promote: true
-          working_directory: dist/
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy --message "${{ github.sha }}"
