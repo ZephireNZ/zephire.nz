@@ -1,0 +1,38 @@
+---
+interface Props {
+  /** An SVG path from @mdi/js. */
+  icon: string;
+  title: string;
+}
+
+const { icon, title } = Astro.props;
+---
+
+<div class="skills-card">
+  <div class="mdc-card">
+    <div class="mdc-layout-grid">
+      <div class="mdc-layout-grid__inner">
+        <div
+          class="mdc-layout-grid__cell mdc-layout-grid__cell--span-1 mdc-layout-grid__cell--span-4-phone card-image"
+        >
+          <svg class="skills-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icon}></path></svg>
+        </div>
+        <div
+          class="mdc-layout-grid__cell mdc-layout-grid__cell--span-11-desktop mdc-layout-grid__cell--span-7-tablet mdc-layout-grid__cell--span-4-phone"
+        >
+          <h5>{title}</h5>
+          <slot />
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .skills-icon {
+    display: block;
+    width: 96px;
+    height: 96px;
+    fill: var(--zeph-primary);
+  }
+</style>

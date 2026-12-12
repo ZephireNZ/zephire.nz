@@ -1,0 +1,41 @@
+---
+import Base from '@/layouts/Base.astro';
+import { getPosts } from '@/lib/posts';
+
+const posts = await getPosts();
+---
+
+<Base title="Post Archive" description="All posts on Zeph's Blog.">
+  <md-list>
+    {
+      posts.map((post, i) => (
+        <>
+          <md-list-item type="link" href={post.url}>
+            <md-icon slot="start">article</md-icon>
+            <div slot="headline">{post.title}</div>
+            <div slot="supporting-text">{post.excerpt}</div>
+            <time slot="trailing-supporting-text" datetime={post.dateLabel}>
+              {post.dateLabel}
+            </time>
+          </md-list-item>
+          {i < posts.length - 1 && <md-divider />}
+        </>
+      ))
+    }
+  </md-list>
+</Base>
+
+<script>
+  import '@material/web/list/list.js';
+  import '@material/web/list/list-item.js';
+  import '@material/web/divider/divider.js';
+</script>
+
+<style>
+  md-list-item [slot='headline'],
+  md-list-item [slot='supporting-text'] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+</style>

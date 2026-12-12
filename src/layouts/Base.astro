@@ -1,0 +1,338 @@
+---
+import { mdiGithub, mdiLinkedin } from '@mdi/js';
+import BlueskySvg from '@/assets/icon/bluesky.svg?raw';
+import '@/styles/common.scss';
+import '@/styles/mdc-card.scss';
+
+interface Props {
+  /** Page title; the site name is appended. Omit for the site name alone. */
+  title?: string;
+  description?: string;
+  /** Open Graph type: "article" for posts. */
+  type?: 'website' | 'article';
+}
+
+const SITE_NAME = "Zeph's Blog";
+const {
+  title,
+  description = 'Brynley McDonald: developer and tech enthusiast based in Auckland, New Zealand.',
+  type = 'website',
+} = Astro.props;
+
+const fullTitle = title ? `${title} | ${SITE_NAME}` : SITE_NAME;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const image = new URL('/assets/img/icon-square-512.png', Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title ?? SITE_NAME} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/icon-square-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/icon-square-16.png" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <meta name="theme-color" content="#a94442" />
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+
+    <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css?family=Material+Icons&display=block" rel="stylesheet" />
+  </head>
+  <body>
+    <div class="zeph-layout">
+      <aside class="zeph-drawer" id="zeph-drawer">
+        <div id="portrait">
+          <img src="/assets/img/portrait-small.png" alt="Portrait of Brynley McDonald" />
+        </div>
+        <h3 id="title" class="mdc-typography--headline5">Brynley McDonald</h3>
+        <h6 id="subtitle" class="mdc-typography--subtitle2">
+          Developer and Tech Enthusiast <br />
+          based in Auckland, New Zealand
+        </h6>
+        <div id="sidebar-items">
+          <md-filled-button class="narrow-only" href="/">
+            <md-icon slot="icon">home</md-icon>
+            Home
+          </md-filled-button>
+          <md-filled-button class="narrow-only" href="/posts">
+            <md-icon slot="icon">inventory</md-icon>
+            Post Archive
+          </md-filled-button>
+          <md-filled-button href="mailto:brynley+site@zephire.nz">
+            <md-icon slot="icon">email</md-icon>
+            Email me
+          </md-filled-button>
+          <div id="sidebar-links">
+            <md-icon-button href="https://github.com/ZephireNZ" target="_blank" aria-label="GitHub">
+              <svg viewBox="0 0 24 24"><path d={mdiGithub}></path></svg>
+            </md-icon-button>
+            <md-icon-button href="https://bsky.app/profile/zephire.nz" target="_blank" aria-label="Bluesky">
+              <Fragment set:html={BlueskySvg} />
+            </md-icon-button>
+            <md-icon-button
+              href="https://www.linkedin.com/in/brynley-mcdonald-413191112/"
+              target="_blank"
+              aria-label="LinkedIn"
+            >
+              <svg viewBox="0 0 24 24"><path d={mdiLinkedin}></path></svg>
+            </md-icon-button>
+          </div>
+        </div>
+      </aside>
+
+      <div class="scrim" id="zeph-scrim"></div>
+
+      <div class="zeph-app-content">
+        <header class="zeph-top-app-bar">
+          <md-icon-button class="narrow-only" id="menu-button" aria-label="Menu" aria-controls="zeph-drawer">
+            <md-icon>menu</md-icon>
+          </md-icon-button>
+          <div id="app-title">{SITE_NAME}</div>
+          <nav class="wide-only">
+            <md-text-button href="/">
+              <md-icon slot="icon">home</md-icon>
+              Home
+            </md-text-button>
+            <md-text-button href="/posts">
+              <md-icon slot="icon">inventory</md-icon>
+              Post Archive
+            </md-text-button>
+          </nav>
+        </header>
+
+        <main class="zeph-content">
+          <div id="container">
+            <div id="content">
+              <slot />
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <script>
+      import '@material/web/button/filled-button.js';
+      import '@material/web/button/text-button.js';
+      import '@material/web/icon/icon.js';
+      import '@material/web/iconbutton/icon-button.js';
+
+      // Mobile navigation drawer.
+      const drawer = document.getElementById('zeph-drawer')!;
+      const scrim = document.getElementById('zeph-scrim')!;
+      const toggle = () => drawer.classList.toggle('open');
+      document.getElementById('menu-button')!.addEventListener('click', toggle);
+      scrim.addEventListener('click', toggle);
+    </script>
+  </body>
+</html>
+
+<style is:global>
+  body {
+    margin: 0;
+    --zeph-top-bar-height: 64px;
+  }
+
+  html {
+    /* Keep #anchor targets clear of the sticky top bar. */
+    scroll-padding-top: var(--zeph-top-bar-height, 64px);
+  }
+
+  .zeph-layout {
+    display: flex;
+    min-height: 100vh;
+  }
+
+  #title {
+    text-align: center;
+    color: var(--zeph-primary);
+  }
+
+  #subtitle {
+    text-align: center;
+    font-style: italic;
+    color: rgba(0, 0, 0, 0.6);
+  }
+
+  #portrait {
+    max-width: 100%;
+    padding-left: 16px;
+    padding-right: 16px;
+    padding-bottom: 16px;
+  }
+
+  #portrait img {
+    border-radius: 50%;
+    width: 100%;
+  }
+
+  .zeph-drawer {
+    width: 256px;
+    flex-shrink: 0;
+    box-sizing: border-box;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    padding-top: var(--zeph-top-bar-height);
+  }
+
+  /* On desktop the sidebar stays in place while the page scrolls. */
+  @media (min-width: 768px) {
+    .zeph-drawer {
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      height: 100vh;
+      overflow-y: auto;
+    }
+  }
+
+  #sidebar-items {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1em;
+    gap: 1em;
+  }
+
+  #sidebar-links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .zeph-app-content {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .zeph-top-app-bar {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    height: var(--zeph-top-bar-height);
+    padding: 0 16px;
+    box-sizing: border-box;
+    background: var(--zeph-primary);
+    color: var(--zeph-on-primary);
+  }
+
+  .zeph-top-app-bar #app-title {
+    flex: 1;
+    font-size: 1.25rem;
+  }
+
+  .zeph-top-app-bar md-text-button {
+    --md-text-button-label-text-color: var(--zeph-on-primary);
+    --md-text-button-icon-color: var(--zeph-on-primary);
+    --md-text-button-hover-label-text-color: var(--zeph-on-primary);
+    --md-text-button-hover-icon-color: var(--zeph-on-primary);
+    --md-text-button-focus-label-text-color: var(--zeph-on-primary);
+    --md-text-button-focus-icon-color: var(--zeph-on-primary);
+    --md-text-button-pressed-label-text-color: var(--zeph-on-primary);
+    --md-text-button-pressed-icon-color: var(--zeph-on-primary);
+    --md-text-button-hover-state-layer-color: var(--zeph-on-primary);
+    --md-text-button-pressed-state-layer-color: var(--zeph-on-primary);
+  }
+
+  .zeph-top-app-bar md-icon-button {
+    --md-icon-button-icon-color: var(--zeph-on-primary);
+    --md-icon-button-hover-icon-color: var(--zeph-on-primary);
+    --md-icon-button-focus-icon-color: var(--zeph-on-primary);
+    --md-icon-button-pressed-icon-color: var(--zeph-on-primary);
+    --md-icon-button-hover-state-layer-color: var(--zeph-on-primary);
+    --md-icon-button-pressed-state-layer-color: var(--zeph-on-primary);
+  }
+
+  .zeph-content {
+    flex: 1;
+  }
+
+  #content {
+    margin: 1em;
+  }
+
+  #container {
+    margin-left: auto;
+    margin-right: auto;
+    max-width: 100%;
+  }
+
+  @media (min-width: 576px) {
+    #container {
+      max-width: 540px;
+    }
+  }
+
+  @media (min-width: 768px) {
+    #container {
+      max-width: 720px;
+    }
+  }
+
+  @media (min-width: 992px) {
+    #container {
+      max-width: 960px;
+    }
+  }
+
+  @media (min-width: 1200px) {
+    #container {
+      max-width: 1140px;
+    }
+  }
+
+  .scrim {
+    display: none;
+  }
+
+  @media (min-width: 768px) {
+    .narrow-only {
+      display: none;
+    }
+  }
+
+  @media (max-width: 767px) {
+    .wide-only {
+      display: none;
+    }
+
+    .zeph-drawer {
+      position: fixed;
+      inset: 0 auto 0 0;
+      z-index: 10;
+      transform: translateX(-100%);
+      transition: transform 0.2s ease-in-out;
+      box-shadow: 2px 0 8px rgba(0, 0, 0, 0.3);
+    }
+
+    .zeph-drawer.open {
+      transform: translateX(0);
+    }
+
+    .zeph-drawer.open ~ .scrim {
+      display: block;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.32);
+      z-index: 9;
+    }
+  }
+</style>

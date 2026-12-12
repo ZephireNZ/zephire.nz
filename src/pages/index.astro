@@ -1,0 +1,45 @@
+---
+import { mdiCodeBraces, mdiKubernetes, mdiPoll, mdiSitemap } from '@mdi/js';
+import Base from '@/layouts/Base.astro';
+import SkillsCard from '@/components/SkillsCard.astro';
+---
+
+<Base>
+  <SkillsCard icon={mdiSitemap} title="Technical Leadership">
+    <ul>
+      <li>Currently working as an Agile Architect, a role that sits at the Senior/Staff Engineer level</li>
+      <li>Mentoring developers to help grow their skills</li>
+      <li>Technically planning and architecting solutions ahead of implementation</li>
+      <li>
+        Working closely with development teams, product owners, and business stakeholders to bring that plan to life
+      </li>
+    </ul>
+  </SkillsCard>
+  <SkillsCard icon={mdiKubernetes} title="Kubernetes">
+    <ul>
+      <li>CKAD certified</li>
+      <li>Experienced at building scalable applications in k8s using k8s-native functionality</li>
+      <li>Built out a production cluster running over 100 API microservices as well as stateful background workers</li>
+    </ul>
+  </SkillsCard>
+  <SkillsCard icon={mdiCodeBraces} title="Full-Stack Development">
+    <ul>
+      <li>
+        Highly skilled in building Vue applications, with client-side rendering and modern, component-driven
+        architecture
+      </li>
+      <li>
+        Strong background in ASP.NET microservices, including asynchronous applications, database design, and ORM
+        (Entity Framework)
+      </li>
+      <li>Proficient in multiple languages including C#, Python, Go, Java, and TypeScript/JavaScript</li>
+    </ul>
+  </SkillsCard>
+  <SkillsCard icon={mdiPoll} title="Data Analytics">
+    <ul>
+      <li>Create visual reports with tools like Elasticsearch, Grafana, Splunk, Tableau and advanced Excel</li>
+      <li>Exploring data sources and creating actionable insights</li>
+      <li>Identifying inefficiencies and translating this into cost savings</li>
+    </ul>
+  </SkillsCard>
+</Base>

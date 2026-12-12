@@ -3,7 +3,8 @@
 @use "@material/theme/custom-properties";
 @use "@material/layout-grid/mdc-layout-grid";
 
-:host {
+.skills-card {
+    --mdc-card-margin: 16px 0px;
     width: 100%;
     display: inline-flex;
     @include theme.property(border-radius, custom-properties.create(--mdc-card-border-radius, 4px 4px 4px 4px));
