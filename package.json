@@ -4,7 +4,7 @@
   "description": "My personal website, https://zephire.nz",
   "type": "module",
   "engines": {
-    "node": ">= 22"
+    "node": ">=26"
   },
   "scripts": {
     "dev": "astro dev",
