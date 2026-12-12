@@ -8,31 +8,51 @@ interface Props {
 const { icon, title } = Astro.props;
 ---
 
-<div class="skills-card">
-  <div class="mdc-card">
-    <div class="mdc-layout-grid">
-      <div class="mdc-layout-grid__inner">
-        <div
-          class="mdc-layout-grid__cell mdc-layout-grid__cell--span-1 mdc-layout-grid__cell--span-4-phone card-image"
-        >
-          <svg class="skills-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icon}></path></svg>
-        </div>
-        <div
-          class="mdc-layout-grid__cell mdc-layout-grid__cell--span-11-desktop mdc-layout-grid__cell--span-7-tablet mdc-layout-grid__cell--span-4-phone"
-        >
-          <h5>{title}</h5>
-          <slot />
-        </div>
-      </div>
-    </div>
+<section class="card">
+  <svg class="card-icon" viewBox="0 0 24 24" aria-hidden="true"><path d={icon}></path></svg>
+  <div>
+    <h5>{title}</h5>
+    <slot />
   </div>
-</div>
+</section>
 
 <style>
-  .skills-icon {
-    display: block;
-    width: 96px;
-    height: 96px;
+  .card {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    align-items: center;
+    gap: 24px;
+    margin: 16px 0;
+    padding: 24px;
+    border-radius: 4px;
+    background: var(--zeph-surface);
+    box-shadow:
+      0 2px 1px -1px rgba(0, 0, 0, 0.2),
+      0 1px 1px 0 rgba(0, 0, 0, 0.14),
+      0 1px 3px 0 rgba(0, 0, 0, 0.12);
+  }
+
+  .card-icon {
+    width: 64px;
+    height: 64px;
     fill: var(--zeph-primary);
+  }
+
+  @media (max-width: 599px) {
+    .card {
+      grid-template-columns: 1fr;
+      justify-items: center;
+      gap: 16px;
+      padding: 16px;
+    }
+
+    .card-icon {
+      width: 96px;
+      height: 96px;
+    }
+
+    .card > div {
+      justify-self: stretch;
+    }
   }
 </style>

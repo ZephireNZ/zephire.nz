@@ -1,0 +1,193 @@
+/*
+ * Site-wide styles. Pages are plain HTML (no shadow DOM), so everything here
+ * applies everywhere; component-specific bits live in each .astro file.
+ */
+
+:root {
+  --zeph-primary: #a94442;
+  --zeph-primary-dark: #762f2e;
+  --zeph-on-primary: #fff;
+  --zeph-text: rgba(0, 0, 0, 0.87);
+  --zeph-text-muted: rgba(0, 0, 0, 0.6);
+  --zeph-divider: rgba(0, 0, 0, 0.12);
+  --zeph-surface: #fff;
+  --zeph-top-bar-height: 64px;
+
+  /* Keep #anchor targets clear of the sticky top bar. */
+  scroll-padding-top: var(--zeph-top-bar-height);
+}
+
+body {
+  margin: 0;
+  color: var(--zeph-text);
+  font-family: Roboto, sans-serif;
+  font-size: 1rem;
+  line-height: 1.5rem;
+  letter-spacing: 0.03125em;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Type scale (the Material Design 2 sizes the site has always used). */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  margin-bottom: 0.5rem;
+  font-weight: 400;
+}
+
+h1 {
+  font-size: 6rem;
+  line-height: 6rem;
+  font-weight: 300;
+  letter-spacing: -0.015625em;
+}
+
+h2 {
+  font-size: 3.75rem;
+  line-height: 3.75rem;
+  font-weight: 300;
+  letter-spacing: -0.0083333em;
+}
+
+h3 {
+  font-size: 3rem;
+  line-height: 3.125rem;
+}
+
+h4 {
+  font-size: 2.125rem;
+  line-height: 2.5rem;
+  letter-spacing: 0.0073529em;
+}
+
+h5 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+h6 {
+  font-size: 1.25rem;
+  line-height: 2rem;
+  font-weight: 500;
+  letter-spacing: 0.0125em;
+}
+
+p,
+ol,
+ul,
+dl {
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+:is(ol, ul) :is(ol, ul) {
+  margin-bottom: 0;
+}
+
+a {
+  color: var(--zeph-primary);
+  text-decoration: none;
+}
+
+a:hover {
+  color: var(--zeph-primary-dark);
+  text-decoration: underline;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  vertical-align: middle;
+  border-style: none;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+th {
+  text-align: inherit;
+}
+
+/* Icons are inline SVG and take the surrounding text colour. */
+.icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  fill: currentColor;
+}
+
+/* Links styled as pill buttons. */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 24px 0 16px;
+  border-radius: 20px;
+  box-sizing: border-box;
+  font-size: 0.875rem;
+  font-weight: 500;
+  letter-spacing: 0.0178571em;
+  transition: background-color 0.15s;
+}
+
+.button:hover {
+  text-decoration: none;
+}
+
+.button.filled,
+.button.filled:hover {
+  color: var(--zeph-on-primary);
+}
+
+.button.filled {
+  background: var(--zeph-primary);
+}
+
+.button.filled:hover {
+  background: var(--zeph-primary-dark);
+}
+
+.button.text,
+.button.text:hover {
+  color: inherit;
+}
+
+.button.text {
+  padding: 0 16px 0 12px;
+}
+
+.button.text:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.icon-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.icon-button:hover {
+  background: rgba(0, 0, 0, 0.08);
+  color: inherit;
+}
+
+.icon-button svg {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+}
