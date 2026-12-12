@@ -16,7 +16,7 @@ const { Content } = await render(post.entry);
 <Base title={post.title} description={post.excerpt} type="article">
   <article>
     <h2>{post.title}</h2>
-    <p class="mdc-typography--subtitle1"><time datetime={post.dateLabel}>{post.dateLabel}</time></p>
+    <p class="post-date"><time datetime={post.dateLabel}>{post.dateLabel}</time></p>
     <hr />
     <div id="post-content">
       <Content />
@@ -25,6 +25,11 @@ const { Content } = await render(post.entry);
 </Base>
 
 <style>
+  .post-date {
+    margin-bottom: 0.5rem;
+    letter-spacing: 0.009375em;
+  }
+
   /* Tip / Note callouts in posts are written as Markdown blockquotes. */
   #post-content :global(blockquote) {
     margin: 0 0 1rem;
