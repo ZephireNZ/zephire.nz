@@ -23,3 +23,17 @@ const { Content } = await render(post.entry);
     </div>
   </article>
 </Base>
+
+<style>
+  /* Tip / Note callouts in posts are written as Markdown blockquotes. */
+  #post-content :global(blockquote) {
+    margin: 0 0 1rem;
+    padding: 12px 16px;
+    border-left: 4px solid var(--zeph-primary);
+    background: rgba(169, 68, 66, 0.06);
+  }
+
+  #post-content :global(blockquote > :last-child) {
+    margin-bottom: 0;
+  }
+</style>
