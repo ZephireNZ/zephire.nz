@@ -177,6 +177,17 @@ const image = new URL('/assets/img/icon-square-512.png', Astro.site);
     padding-top: var(--zeph-top-bar-height);
   }
 
+  /* On desktop the sidebar stays in place while the page scrolls. */
+  @media (min-width: 768px) {
+    .zeph-drawer {
+      position: sticky;
+      top: 0;
+      align-self: flex-start;
+      height: 100vh;
+      overflow-y: auto;
+    }
+  }
+
   #sidebar-items {
     display: flex;
     flex-direction: column;
