@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "How to Fix Plex Transcoding"
 ---
 
@@ -23,28 +22,28 @@ Device Types:
 - [Plex for Apple TV](#plexappletv)
 - [Plex Media Player](#plexmediaplayer) (PMP)
 
-### <a class="anchor" id="plexweb" /> Plex Web / Plex Desktop
+### <a class="anchor" id="plexweb"></a> Plex Web / Plex Desktop
 
 1. Open up Plex, and start playing a video
 2. Pause the video, and click on the settings button (highlighed in red below)
-   [![Screenshot showing the settings button](/assets/img/post/plex-transcode/plex-web-1.png){.img-fluid}](/assets/img/post/plex-transcode/plex-web-1.png)
+   [![Screenshot showing the settings button](/assets/img/post/plex-transcode/plex-web-1.png)](/assets/img/post/plex-transcode/plex-web-1.png)
 3. Next to `Quality`, click the quality name and make sure `Play Original Quality` is ticked
-   [![Screenshot showing the quality setting](/assets/img/post/plex-transcode/plex-web-2.png){.img-fluid}](/assets/img/post/plex-transcode/plex-web-2.png)
+   [![Screenshot showing the quality setting](/assets/img/post/plex-transcode/plex-web-2.png)](/assets/img/post/plex-transcode/plex-web-2.png)
 4. If you don't see `Play Original Quality`, your device can't support original playback on this video, check with
    another video
 
-### <a class="anchor" id="plexmobile" /> Plex Android / iOS
+### <a class="anchor" id="plexmobile"></a> Plex Android / iOS
 
 1. Open up Plex, and start playing a video
 2. Pause the video, and click on the `...` button (highlighed in red below)
-   [![Screenshot showing the ... button](/assets/img/post/plex-transcode/plex-android-1.png){.img-fluid}](/assets/img/post/plex-transcode/plex-android-1.png)
+   [![Screenshot showing the ... button](/assets/img/post/plex-transcode/plex-android-1.png)](/assets/img/post/plex-transcode/plex-android-1.png)
 3. Pick `Playback Settings`
 4. Next to `Quality`, click the quality name and make sure `Play Original Quality` is ticked
-   [![Screenshot showing the quality setting](/assets/img/post/plex-transcode/plex-android-2.png){.img-fluid}](/assets/img/post/plex-transcode/plex-android-2.png)
+   [![Screenshot showing the quality setting](/assets/img/post/plex-transcode/plex-android-2.png)](/assets/img/post/plex-transcode/plex-android-2.png)
 5. If you don't see `Play Original Quality`, your device can't support original playback on this video, check with
    another video
 
-### <a class="anchor" id="plextv" /> Plex for Smart TV
+### <a class="anchor" id="plextv"></a> Plex for Smart TV
 
 1. Open up Plex, and start playing a video
 2. Pause the video, and click on the `...` button
@@ -53,17 +52,17 @@ Device Types:
 5. If you don't see `Play Original Quality`, your device can't support original playback on this video, check with
    another video
 
-### <a class="anchor" id="plexappletv" /> Plex for Apple TV
+### <a class="anchor" id="plexappletv"></a> Plex for Apple TV
 
 TBC
 
-### <a class="anchor" id="plexmediaplayer" /> Plex Media Player
+### <a class="anchor" id="plexmediaplayer"></a> Plex Media Player
 
 1. Open up Plex, and start playing a video
 2. Pause the video, and click on the settings (<span class="fa fa-sliders" aria-hidden="true"></span>) button
-   [![Screenshot showing the settings button](/assets/img/post/plex-transcode/pmp-1.png){.img-fluid}](/assets/img/post/plex-transcode/pmp-1.png)
+   [![Screenshot showing the settings button](/assets/img/post/plex-transcode/pmp-1.png)](/assets/img/post/plex-transcode/pmp-1.png)
 3. Pick `Quality`
 4. Ensure that `Play Original Quality` is selected
-   [![Screenshot showing the quality setting](/assets/img/post/plex-transcode/pmp-2.png){.img-fluid}](/assets/img/post/plex-transcode/pmp-2.png)
+   [![Screenshot showing the quality setting](/assets/img/post/plex-transcode/pmp-2.png)](/assets/img/post/plex-transcode/pmp-2.png)
 5. If you don't see `Play Original Quality`, your device can't support original playback on this video, check with
    another video

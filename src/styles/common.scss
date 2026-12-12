@@ -18,7 +18,7 @@ $zeph-secondary-light: color.adjust($zeph-secondary, $lightness: 15%);
 $zeph-secondary-dark: color.adjust($zeph-secondary, $lightness: -15%);
 
 
-:host {
+:root {
   /* theme */
   --zeph-primary: #{$zeph-primary};
   --zeph-primary-light: #{$zeph-primary-light};
@@ -179,7 +179,7 @@ img {
 
 // mdc-typography
 
-:host {
+body {
   @extend .mdc-typography--body1;
 }
 

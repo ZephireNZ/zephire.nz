@@ -1,5 +1,4 @@
 ---
-layout: post
 title: "Custom Data in Sponge"
 ---
 
@@ -28,7 +27,7 @@ to look through an example implementation.
 
 *Table of Contents*
 
-<!-- - [DataManipulators](#datamanipulators)
+- [DataManipulators](#datamanipulators)
   - [Values](#values)
   - [Serialization](#serialization)
   - [Single Types](#single-types)
@@ -42,10 +41,7 @@ to look through an example implementation.
   - [DataContentUpdaters](#datacontentupdaters)
   - [DataManipulatorBuilders](#datamanipulatorbuilders)
   - [DataTranslators](#datatranslators)
--->
 
-* TOC
-{:toc}
 
 ## DataManipulators ##
 
