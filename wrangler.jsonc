@@ -1,0 +1,13 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  // A static-assets-only Worker: no Worker script, Cloudflare serves ./dist directly.
+  "name": "zephire-nz",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./dist",
+    // Serve dist/404.html with a 404 status for unknown URLs.
+    "not_found_handling": "404-page",
+    // /posts serves posts.html; /posts/ and /posts.html redirect to /posts.
+    "html_handling": "auto-trailing-slash"
+  }
+}
